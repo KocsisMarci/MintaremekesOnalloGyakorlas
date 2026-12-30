@@ -1,0 +1,6 @@
+@MintaremekesOnalloGyakorlas_HostAddress = http://localhost:5062
+
+GET {{MintaremekesOnalloGyakorlas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
