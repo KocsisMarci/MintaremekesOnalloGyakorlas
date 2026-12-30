@@ -1,4 +1,8 @@
 
+using Microsoft.EntityFrameworkCore;
+using MintaremekesOnalloGyakorlas.Models;
+using System.Text.Json.Serialization;
+
 namespace MintaremekesOnalloGyakorlas
 {
     public class Program
@@ -12,8 +16,15 @@ namespace MintaremekesOnalloGyakorlas
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
+
+            builder.Services.AddDbContext<FlottaContext>(options => {
+                var connStr = builder.Configuration.GetConnectionString("FlottaConnection");
+                options.UseMySQL(connStr);
+            });
 
             var app = builder.Build();
+            
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
