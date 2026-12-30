@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MintaremekesOnalloGyakorlas.Models;
 
 namespace MintaremekesOnalloGyakorlas.Controllers
@@ -25,5 +26,44 @@ Hiba esetén 500-as státuszkóddal és a hiba okára utaló üzenettel tér vis
 
          */
 
+        [HttpGet]
+
+        public IActionResult GetAll() {
+            try
+            {
+                var soforok = _context.Sofors.ToList();
+                return Ok(soforok);
+
+            }
+            
+            catch (Exception ex) {
+                return StatusCode(500, $"{ex.Message}");
+            }
+        }
+
+
+        [HttpGet("GetById")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            try
+            {
+                var sofor = await _context.Sofors.FirstOrDefaultAsync(sofor => sofor.Id == id);
+
+                if(sofor is null){
+                    return NotFound($"Hányzó azonositó {id}");
+                }
+
+                else
+                {
+                    return Ok(sofor);
+
+                }
+            }
+
+            catch (Exception ex) {
+                return StatusCode(500, $"{ex.Message}");
+            
+            }
+        }
     }
 }
